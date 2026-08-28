@@ -32,7 +32,7 @@ func (d DirSizeBreakdown) String() string {
 	return out
 }
 
-func GetDirSizeBreakdown(folder string) (DirSizeBreakdown, error) {
+func GetDirSizeBreakdown(folder string, showFull bool) (DirSizeBreakdown, error) {
 	files, err := os.ReadDir(folder)
 
 	if err != nil {
@@ -81,7 +81,14 @@ func GetDirSizeBreakdown(folder string) (DirSizeBreakdown, error) {
 	sort.Slice(breakdown.FileSizes, func(i, j int) bool {
 		return breakdown.FileSizes[i].Size > breakdown.FileSizes[j].Size
 	})
-
+	if !showFull {
+		if len(breakdown.DirSizes) > 5 {
+			breakdown.DirSizes = breakdown.DirSizes[:5]
+		}
+		if len(breakdown.FileSizes) > 5 {
+			breakdown.FileSizes = breakdown.FileSizes[:5]
+		}
+	}
 	breakdown.DirSizes = append(breakdown.DirSizes, SizeEntry{
 		Name: "Total",
 		Size: totalSize,

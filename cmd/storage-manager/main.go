@@ -17,6 +17,7 @@ func main() {
 	folder := sizeInfoCmd.String("F", "folder", &argparse.Options{Required: true})
 	checkcleanupCmd := parser.NewCommand("check-cleanup", "Clean up unnecessary files")
 	cleanupFolder := checkcleanupCmd.String("F", "folder", &argparse.Options{Required: true})
+	showFull := sizeInfoCmd.Flag("S", "show-full", &argparse.Options{Required: false, Help: "Show full breakdown of directory sizes"})
 
 	cleanupCmd := parser.NewCommand("cleanup", "Clean up unnecessary files")
 
@@ -37,7 +38,7 @@ func main() {
 	}
 	switch {
 	case sizeInfoCmd.Happened():
-		breakdown, err := utils.GetDirSizeBreakdown(*folder)
+		breakdown, err := utils.GetDirSizeBreakdown(*folder, *showFull)
 		if err != nil {
 			fmt.Println(err)
 			return
